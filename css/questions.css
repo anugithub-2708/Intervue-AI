@@ -1,0 +1,355 @@
+/* ========================================
+   INTERVUE AI — Interview Questions Module
+   Category selector, flip cards, difficulty
+   badges, and expandable answers.
+   ======================================== */
+
+/* --- Section Layout --- */
+.questions-section {
+  display: grid;
+  gap: 20px;
+}
+
+/* --- Category Selector --- */
+.question-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.category-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  user-select: none;
+}
+
+.category-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.category-card.active {
+  border-color: rgba(0, 212, 255, 0.4);
+  background: rgba(0, 212, 255, 0.06);
+}
+
+.category-card-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.category-card-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.category-card-count {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* --- Question Controls --- */
+.question-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.question-difficulty-filter {
+  display: flex;
+  gap: 6px;
+}
+
+.generate-btn {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: var(--accent-gradient);
+  color: #fff;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.generate-btn:hover {
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.generate-btn:active {
+  transform: translateY(0);
+}
+
+/* --- Question Counter --- */
+.question-counter {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.question-counter-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.question-counter-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+/* --- Flip Card Grid --- */
+.flip-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* --- Flip Card --- */
+.flip-card {
+  perspective: 1000px;
+  height: 280px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: var(--surface);
+}
+
+/* --- Card Front (Question) --- */
+.flip-card-front-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.flip-card-category {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.flip-card-difficulty {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.flip-card-difficulty.easy {
+  background: rgba(0, 230, 118, 0.12);
+  color: var(--success);
+}
+
+.flip-card-difficulty.medium {
+  background: rgba(255, 171, 64, 0.12);
+  color: var(--warning);
+}
+
+.flip-card-difficulty.hard {
+  background: rgba(255, 82, 82, 0.12);
+  color: var(--danger);
+}
+
+.flip-card-question {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.6;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.flip-card-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* --- Card Back (Answer) --- */
+.flip-card-back-header {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--success);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flip-card-answer {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.flip-card-back-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* --- Expandable Answer Section --- */
+.expandable-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expandable-question {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.expandable-question:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.expandable-question-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease;
+}
+
+.expandable-question-header:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.expandable-question-toggle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, background 0.3s ease;
+  color: var(--text-muted);
+}
+
+.expandable-question.open .expandable-question-toggle {
+  transform: rotate(90deg);
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--accent-cyan);
+}
+
+.expandable-question-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.expandable-question-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expandable-question.open .expandable-question-body {
+  max-height: 500px;
+}
+
+.expandable-question-answer {
+  padding: 0 20px 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .question-categories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .flip-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flip-card {
+    height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .question-categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

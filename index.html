@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="INTERVUE AI — Premium AI-powered interview preparation dashboard. Track DSA progress, practice mock interviews, analyze your resume, and boost productivity.">
+  <meta name="keywords" content="interview preparation, DSA tracker, mock interview, resume analyzer, coding practice, placement preparation">
+  <meta name="author" content="INTERVUE AI">
+  <meta name="theme-color" content="#0a0a0f">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="INTERVUE AI — Interview Preparation Dashboard">
+  <meta property="og:description" content="Premium AI-powered platform for interview preparation, DSA tracking, and productivity.">
+  <meta property="og:type" content="website">
+
+  <title>INTERVUE AI — Interview Preparation Dashboard</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Favicon (inline SVG data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0f'/><text x='16' y='22' font-family='system-ui' font-size='18' font-weight='bold' fill='%2300d4ff' text-anchor='middle'>I</text></svg>">
+</head>
+<body>
+
+  <!-- ========== SPLASH SCREEN ========== -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-logo">INTERVUE <span>AI</span></div>
+    <div class="splash-subtitle">Initializing your interview dashboard...</div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ========== PARTICLES CANVAS ========== -->
+  <canvas id="particles-canvas" class="particles-canvas"></canvas>
+
+  <!-- ========== MOBILE MENU BUTTON ========== -->
+  <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <!-- ========== SIDEBAR OVERLAY (mobile) ========== -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- ========== APP CONTAINER ========== -->
+  <div class="app-container">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">I</div>
+        <div class="sidebar-logo-text">INTERVUE <span>AI</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+
+        <a class="nav-item active" data-section="dashboard" href="#">
+          <span class="nav-item-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </span>
+          Dashboard
+          <span class="nav-item-shortcut">D</span>
+        </a>
+
+        <a class="nav-item" data-section="dsa" href="#">
+          <span class="nav-item-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          DSA Tracker
+        </a>
+
+        <a class="nav-item" data-section="timer" href="#">
+          <span class="nav-item-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          Mock Timer
+          <span class="nav-item-shortcut">T</span>
+        </a>
+
+        <a class="nav-item" data-section="questions" href="#">
+          <span class="nav-item-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          Questions
+          <span class="nav-item-shortcut">Q</span>
+        </a>
+
+        <div class="sidebar-section-label">Tools</div>
+
+        <a class="nav-item" data-section="resume" href="#">
+          <span class="nav-item-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          Resume Score
+          <span class="nav-item-shortcut">R</span>
+        </a>
+
+        <a class="nav-item" data-section="analytics" href="#">
+          <span class="nav-item-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          Analytics
+        </a>
+
+        <a class="nav-item" data-section="productivity" href="#">
+          <span class="nav-item-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </span>
+          Productivity
+          <span class="nav-item-shortcut">N</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="theme-toggle">
+          <span class="theme-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          Toggle Theme
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- ============================
+           SECTION: DASHBOARD
+           ============================ -->
+      <section id="section-dashboard" class="section active">
+        <div class="dashboard-section stagger-children">
+
+          <!-- Welcome Hero -->
+          <div id="welcome-hero" class="welcome-hero animate-fade-in-up">
+            <span class="welcome-greeting">☀️ Good Morning</span>
+            <h1 class="welcome-title">Welcome back, <span class="highlight">Developer</span></h1>
+            <p class="welcome-subtitle">Track your progress, practice interviews, and get placement-ready. Let's make today count.</p>
+            <span class="welcome-date"></span>
+          </div>
+
+          <!-- Stats Grid -->
+          <div id="stats-grid" class="stats-grid"></div>
+
+          <!-- Bottom Grid: Readiness + Insights -->
+          <div class="dashboard-bottom">
+            <!-- Readiness Meter -->
+            <div class="readiness-card">
+              <h3>Interview Readiness</h3>
+              <div id="readiness-meter" class="readiness-meter"></div>
+              <div class="readiness-label">Your preparation score</div>
+              <div id="readiness-breakdown" class="readiness-breakdown"></div>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="insights-card">
+              <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                AI Motivation
+              </h3>
+              <div id="insight-quote" class="insight-quote"></div>
+              <div id="dashboard-streak" class="streak-display">
+                <span class="streak-fire">🔥</span>
+                <div class="streak-info">
+                  <div class="streak-count">0 days</div>
+                  <div class="streak-label">Start your streak today!</div>
+                </div>
+              </div>
+              <div id="productivity-rings" class="productivity-rings"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================
+           SECTION: DSA TRACKER
+           ============================ -->
+      <section id="section-dsa" class="section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">DSA Progress Tracker</h2>
+            <p class="section-subtitle">Track your problem-solving journey</p>
+          </div>
+          <div id="dsa-filters" class="filter-pills">
+            <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill easy" data-filter="easy">Easy</button>
+            <button class="filter-pill medium" data-filter="medium">Medium</button>
+            <button class="filter-pill hard" data-filter="hard">Hard</button>
+          </div>
+        </div>
+
+        <!-- Overall Progress -->
+        <div id="dsa-overall" class="dsa-overall">
+          <div class="dsa-overall-header">
+            <span class="dsa-overall-title">Overall Progress</span>
+            <span class="dsa-overall-count">0 / 0 (0%)</span>
+          </div>
+          <div class="dsa-overall-bar">
+            <div class="dsa-overall-bar-fill" style="width: 0%"></div>
+          </div>
+          <div class="dsa-difficulty-stats"></div>
+        </div>
+
+        <!-- Topics Grid -->
+        <div id="dsa-topics-grid" class="dsa-topics-grid"></div>
+      </section>
+
+      <!-- ============================
+           SECTION: MOCK TIMER
+           ============================ -->
+      <section id="section-timer" class="section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Mock Interview Timer</h2>
+            <p class="section-subtitle">Practice with timed interview simulations</p>
+          </div>
+        </div>
+
+        <div class="timer-section">
+          <!-- Mode Selection -->
+          <div id="timer-modes" class="timer-modes"></div>
+
+          <!-- Timer Display -->
+          <div id="timer-display" class="timer-display-container"></div>
+
+          <!-- Session History -->
+          <div class="timer-history">
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Session History
+            </h3>
+            <div id="timer-history-list" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================
+           SECTION: QUESTIONS
+           ============================ -->
+      <section id="section-questions" class="section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Interview Questions</h2>
+            <p class="section-subtitle">Practice with curated questions across key subjects</p>
+          </div>
+        </div>
+
+        <div class="questions-section">
+          <!-- Categories -->
+          <div id="question-categories" class="question-categories"></div>
+
+          <!-- Controls -->
+          <div class="question-controls">
+            <div id="question-difficulty" class="question-difficulty-filter filter-pills">
+              <button class="filter-pill active" data-filter="all">All</button>
+              <button class="filter-pill easy" data-filter="easy">Easy</button>
+              <button class="filter-pill medium" data-filter="medium">Medium</button>
+              <button class="filter-pill hard" data-filter="hard">Hard</button>
+            </div>
+            <button id="generate-questions-btn" class="generate-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              Generate Questions
+            </button>
+          </div>
+
+          <!-- Question Counter -->
+          <div class="question-counter">
+            <span class="question-counter-label">Total Questions Practiced</span>
+            <span id="question-counter-value" class="question-counter-value">0</span>
+          </div>
+
+          <!-- Flip Cards -->
+          <div id="flip-cards-grid" class="flip-cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- ============================
+           SECTION: RESUME
+           ============================ -->
+      <section id="section-resume" class="section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Resume Score Dashboard</h2>
+            <p class="section-subtitle">Analyze and optimize your resume for placements</p>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <!-- Score + ATS Top Grid -->
+          <div class="resume-top-grid">
+            <!-- Resume Score Meter -->
+            <div class="resume-score-card">
+              <h3>Resume Strength</h3>
+              <div id="resume-meter" class="resume-meter"></div>
+              <div id="resume-score-label" class="resume-score-label poor">Needs Work</div>
+              <p class="resume-score-hint">Complete the checklist below to improve your score</p>
+            </div>
+
+            <!-- ATS Score -->
+            <div class="ats-score-card">
+              <h3>ATS Compatibility</h3>
+              <div class="ats-score-bar">
+                <div class="ats-score-bar-fill" style="width: 0%"></div>
+              </div>
+              <div class="ats-score-value">0% ATS Compatible</div>
+              <div id="ats-metrics" class="ats-metrics"></div>
+            </div>
+          </div>
+
+          <!-- Checklist + Skills Bottom Grid -->
+          <div class="resume-bottom-grid">
+            <!-- Resume Checklist -->
+            <div class="resume-checklist-card">
+              <h3>
+                Resume Checklist
+                <span id="checklist-progress" class="checklist-progress">0/16</span>
+              </h3>
+              <div id="checklist-items" class="checklist-items"></div>
+            </div>
+
+            <!-- Skill Analysis -->
+            <div class="skill-analysis-card">
+              <h3>Skill Analysis</h3>
+              <div id="skill-bars" class="skill-bars"></div>
+            </div>
+          </div>
+
+          <!-- Missing Skills -->
+          <div class="missing-skills-card">
+            <h3>💡 Recommended Skills to Add</h3>
+            <div id="missing-skills-list" class="missing-skills-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================
+           SECTION: ANALYTICS
+           ============================ -->
+      <section id="section-analytics" class="section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Progress Analytics</h2>
+            <p class="section-subtitle">Visualize your preparation journey</p>
+          </div>
+        </div>
+
+        <div class="analytics-section">
+          <!-- Top Metrics -->
+          <div id="analytics-metrics" class="analytics-metrics"></div>
+
+          <!-- Streak Card -->
+          <div class="streak-card">
+            <span class="streak-card-fire">🔥</span>
+            <div class="streak-card-info">
+              <div id="streak-count" class="streak-card-count">0</div>
+              <div class="streak-card-label">Day Streak</div>
+            </div>
+            <div class="streak-card-best">
+              <div id="streak-best" class="streak-card-best-value">0</div>
+              <div class="streak-card-best-label">Best Streak</div>
+            </div>
+          </div>
+
+          <!-- Charts Grid -->
+          <div class="analytics-charts">
+            <div class="chart-card">
+              <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Weekly Activity
+              </h3>
+              <div class="chart-canvas-container">
+                <canvas id="weekly-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h3>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Study Trend
+              </h3>
+              <div class="chart-canvas-container">
+                <canvas id="study-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Heatmap -->
+          <div class="heatmap-card">
+            <h3>
+              Study Heatmap
+              <div id="heatmap-legend" class="heatmap-legend"></div>
+            </h3>
+            <div id="heatmap-months" class="heatmap-months"></div>
+            <div id="heatmap-grid" class="heatmap-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================
+           SECTION: PRODUCTIVITY
+           ============================ -->
+      <section id="section-productivity" class="section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Productivity Tools</h2>
+            <p class="section-subtitle">Stay organized and focused on your goals</p>
+          </div>
+        </div>
+
+        <div class="productivity-section">
+          <!-- Daily Goals -->
+          <div id="goals-card" class="productivity-card">
+            <h3>
+              🎯 Daily Goals
+              <span class="count-badge">0/0</span>
+            </h3>
+            <div class="add-item-row">
+              <input type="text" id="goal-input" class="add-item-input" placeholder="Add a daily goal..." maxlength="100">
+              <button id="add-goal-btn" class="add-item-btn">+ Add</button>
+            </div>
+            <div id="goals-list" class="task-list"></div>
+          </div>
+
+          <!-- Task Manager -->
+          <div id="tasks-card" class="productivity-card">
+            <h3>
+              ✅ Task Manager
+              <span class="count-badge">0/0</span>
+            </h3>
+            <div class="add-item-row">
+              <input type="text" id="task-input" class="add-item-input" placeholder="Add a task..." maxlength="100">
+              <button id="add-task-btn" class="add-item-btn">+ Add</button>
+            </div>
+            <div id="tasks-list" class="task-list"></div>
+          </div>
+
+          <!-- Notes -->
+          <div class="productivity-card">
+            <h3>📝 Quick Notes</h3>
+            <textarea id="notes-textarea" class="notes-textarea" placeholder="Write your notes here... Study plans, key concepts, interview tips..."></textarea>
+            <div class="notes-footer">
+              <span id="notes-char-count" class="notes-char-count">0 characters</span>
+              <button id="notes-save-btn" class="notes-save-btn">Save</button>
+            </div>
+          </div>
+
+          <!-- Reminders -->
+          <div class="productivity-card">
+            <h3>🔔 Quick Reminders</h3>
+            <div class="add-item-row">
+              <input type="text" id="reminder-input" class="add-item-input" placeholder="Add a reminder..." maxlength="100">
+              <button id="add-reminder-btn" class="add-item-btn">+ Add</button>
+            </div>
+            <div id="reminders-list" class="reminder-list"></div>
+
+            <!-- Focus Mode Trigger -->
+            <button id="focus-mode-trigger" class="focus-mode-trigger">
+              <div class="focus-mode-trigger-icon">🎯</div>
+              <div class="focus-mode-trigger-text">
+                <div class="focus-mode-trigger-title">Start Focus Mode</div>
+                <div class="focus-mode-trigger-subtitle">Block distractions and study with a timer</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========== FULLSCREEN TIMER ========== -->
+  <div id="timer-fullscreen" class="timer-fullscreen"></div>
+
+  <!-- ========== FOCUS MODE OVERLAY ========== -->
+  <div id="focus-overlay" class="focus-overlay">
+    <div class="focus-overlay-content">
+      <div id="focus-timer-display" class="focus-timer-display">00:00:00</div>
+      <p class="focus-message">Stay focused. You're doing great. 🎯</p>
+      <div class="focus-controls">
+        <button id="focus-exit-btn" class="focus-exit-btn">End Focus Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST CONTAINER ========== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ========== KEYBOARD SHORTCUTS HINT ========== -->
+  <div class="shortcuts-indicator">
+    <kbd>D</kbd> Dashboard
+    <kbd>T</kbd> Timer
+    <kbd>Q</kbd> Questions
+  </div>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script src="js/storage.js" defer></script>
+  <script src="js/toast.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/dsa.js" defer></script>
+  <script src="js/timer.js" defer></script>
+  <script src="js/questions.js" defer></script>
+  <script src="js/resume.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/productivity.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
